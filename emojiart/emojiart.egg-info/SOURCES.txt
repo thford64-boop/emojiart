@@ -1,0 +1,15 @@
+README.md
+pyproject.toml
+emojiart/__init__.py
+emojiart/__main__.py
+emojiart/cli.py
+emojiart/ffmpeg_utils.py
+emojiart/palette.py
+emojiart/renderer.py
+emojiart.egg-info/PKG-INFO
+emojiart.egg-info/SOURCES.txt
+emojiart.egg-info/dependency_links.txt
+emojiart.egg-info/entry_points.txt
+emojiart.egg-info/requires.txt
+emojiart.egg-info/top_level.txt
+tests/test_emojiart.py

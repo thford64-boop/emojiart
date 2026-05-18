@@ -1,0 +1,18 @@
+[
+  {"emoji": "🌊", "name": "ocean-blue",    "rgb": [28,  107, 186]},
+  {"emoji": "🏔️", "name": "mountain-gray", "rgb": [130, 130, 130]},
+  {"emoji": "🌿", "name": "forest-green",  "rgb": [68,  148, 74]},
+  {"emoji": "🌸", "name": "blossom-pink",  "rgb": [255, 183, 197]},
+  {"emoji": "☀️", "name": "sun-yellow",    "rgb": [253, 218, 36]},
+  {"emoji": "🔥", "name": "fire-orange",   "rgb": [220, 80,  0]},
+  {"emoji": "❄️", "name": "ice-white",     "rgb": [176, 221, 253]},
+  {"emoji": "🌑", "name": "dark-black",    "rgb": [17,  17,  17]},
+  {"emoji": "🌕", "name": "moon-ivory",    "rgb": [245, 222, 100]},
+  {"emoji": "🌺", "name": "hibiscus-red",  "rgb": [196, 30,  58]},
+  {"emoji": "🫐", "name": "berry-indigo",  "rgb": [73,  80,  173]},
+  {"emoji": "🍊", "name": "citrus-orange", "rgb": [255, 140, 0]},
+  {"emoji": "🥦", "name": "veggie-green",  "rgb": [86,  130, 89]},
+  {"emoji": "🍋", "name": "lemon-bright",  "rgb": [255, 214, 51]},
+  {"emoji": "🌹", "name": "rose-crimson",  "rgb": [180, 20,  45]},
+  {"emoji": "🌻", "name": "sunflower",     "rgb": [253, 198, 80]}
+]
