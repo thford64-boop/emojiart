@@ -1,5 +1,11 @@
 """EmojiArt — convert GIF/MP4 to emoji mosaic video."""
-__version__ = "1.0.0"
+from importlib.metadata import version, PackageNotFoundError
+
+try:
+    __version__ = version("emosaic")
+except PackageNotFoundError:  # editable install or not yet installed
+    __version__ = "0.0.0.dev0"
+
 __author__ = "EmojiArt"
 
 from .cli import main

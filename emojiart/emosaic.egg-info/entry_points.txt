@@ -1,0 +1,3 @@
+[console_scripts]
+emojiart = emojiart.cli:main
+emosaic = emojiart.cli:main

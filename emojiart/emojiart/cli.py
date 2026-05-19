@@ -26,6 +26,12 @@ from .ffmpeg_utils import (
 from .palette import load_palette, EmojiMapper
 from .renderer import EmojiFrameRenderer, render_frames_batch
 
+try:
+    from importlib.metadata import version as _pkg_version
+    __version__ = _pkg_version("emosaic")
+except Exception:
+    __version__ = "0.0.0.dev0"
+
 
 # ---------------------------------------------------------------------------
 # Progress bar (no external deps)
@@ -35,8 +41,7 @@ def _progress(done: int, total: int, width: int = 40) -> None:
     pct = done / total if total else 1
     filled = int(width * pct)
     bar = "█" * filled + "░" * (width - filled)
-    eta = ""
-    sys.stdout.write(f"\r  [{bar}] {done}/{total}{eta}")
+    sys.stdout.write(f"\r  [{bar}] {done}/{total}")
     sys.stdout.flush()
     if done == total:
         print()
@@ -47,17 +52,20 @@ def _progress(done: int, total: int, width: int = 40) -> None:
 # ---------------------------------------------------------------------------
 
 def _build_parser() -> argparse.ArgumentParser:
+    # Reflect the actual command name (emojiart, emosaic, python -m emojiart…)
+    cmd = Path(sys.argv[0]).stem if sys.argv else "emojiart"
+
     p = argparse.ArgumentParser(
-        prog="emojiart",
+        prog=cmd,
         description="Convert GIF/MP4 video to emoji mosaic art video.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""
+        epilog=f"""\
 Examples:
-  emojiart input.mp4
-  emojiart input.gif output.mp4 --resolution 32
-  emojiart input.mp4 output.mp4 --mode hq --speed 0.5
-  emojiart input.mp4 --preview
-  emojiart input.mp4 output.mp4 --palette custom.json --no-audio
+  {cmd} input.mp4
+  {cmd} input.gif output.mp4 --resolution 32
+  {cmd} input.mp4 output.mp4 --mode hq --speed 0.5
+  {cmd} input.mp4 --preview
+  {cmd} input.mp4 output.mp4 --palette custom.json --no-audio
 """,
     )
 
@@ -68,6 +76,13 @@ Examples:
         nargs="?",
         default=None,
         help="Output MP4 file. Defaults to 'emojioutput.mp4'.",
+    )
+
+    # Version
+    p.add_argument(
+        "--version", "-V",
+        action="version",
+        version=f"%(prog)s {__version__}",
     )
 
     # Quality / grid
@@ -185,11 +200,11 @@ def main(argv=None) -> int:
     # ------------------------------------------------------------------
     # Locate FFmpeg
     # ------------------------------------------------------------------
-    print("🎬 EmojiArt — emoji mosaic video converter")
+    print("🎨 EmojiArt — emoji mosaic video converter")
     print("─" * 50)
     try:
         ffmpeg, ffprobe = find_ffmpeg()
-        print(f"✔ FFmpeg: {ffmpeg}")
+        print(f"✔ FFmpeg:  {ffmpeg}")
         print(f"✔ ffprobe: {ffprobe}")
     except RuntimeError as e:
         print(f"[error] {e}", file=sys.stderr)
@@ -225,13 +240,25 @@ def main(argv=None) -> int:
     elif args.mode == "hq":
         resolution = max(resolution, 48)
 
-    # Cell size: default = max(16, min(64, 512 // resolution))
     cell_px = args.cell_size or max(16, min(64, 512 // resolution))
 
     print(f"\n⚙  Grid   : {resolution} cols  |  cell: {cell_px}px  |  mode: {args.mode}")
     print(f"   Speed  : {args.speed}×")
     if args.preview:
         print("   Mode   : PREVIEW (single frame)")
+
+    # ------------------------------------------------------------------
+    # Validate speed
+    # ------------------------------------------------------------------
+    if args.speed <= 0:
+        print("[error] --speed must be greater than 0.", file=sys.stderr)
+        return 1
+    if args.speed < 0.5 or args.speed > 2.0:
+        print(
+            f"[warn] --speed {args.speed} is outside [0.5, 2.0]; "
+            "audio tempo will be clamped to that range.",
+            file=sys.stderr,
+        )
 
     # ------------------------------------------------------------------
     # Load palette & build mapper
@@ -279,7 +306,6 @@ def main(argv=None) -> int:
             print("[error] No frames extracted. Check input file.", file=sys.stderr)
             return 1
 
-        # If preview mode, only process first frame
         all_raw = sorted(raw_frames_dir.glob("frame_*.png"))
         if args.preview:
             all_raw = all_raw[:1]

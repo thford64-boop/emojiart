@@ -3,18 +3,17 @@ requires = ["setuptools>=68", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "emojiart"
-version = "1.0.0"
+name = "emosaic"
+version = "1.0.6"
 description = "Convert GIF/MP4 video to emoji mosaic art video using FFmpeg"
 readme = "README.md"
 requires-python = ">=3.9"
-license = { text = "MIT" }
+license = "MIT"
 keywords = ["emoji", "video", "ffmpeg", "mosaic", "art", "ascii-art"]
 classifiers = [
     "Development Status :: 4 - Beta",
     "Environment :: Console",
     "Intended Audience :: End Users/Desktop",
-    "License :: OSI Approved :: MIT License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3.9",
@@ -23,9 +22,9 @@ classifiers = [
     "Programming Language :: Python :: 3.12",
     "Topic :: Multimedia :: Video :: Conversion",
 ]
-
 dependencies = [
     "Pillow>=10.0.0",
+    "numpy>=1.24",
 ]
 
 [project.optional-dependencies]
@@ -37,10 +36,11 @@ dev = [
 
 [project.scripts]
 emojiart = "emojiart.cli:main"
+emosaic  = "emojiart.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/yourname/emojiart"
-Issues = "https://github.com/yourname/emojiart/issues"
+Homepage = "https://github.com/thford-boop64/emojiart"
+Issues = "https://github.com/thford-boop64/emojiart"
 
 [tool.setuptools.packages.find]
 include = ["emojiart*"]

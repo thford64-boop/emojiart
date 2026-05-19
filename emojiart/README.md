@@ -1,4 +1,4 @@
-# 🎨 EmojiArt
+# 🎨 Emosaic
 
 **Convert any GIF or MP4 video into an emoji mosaic art video using FFmpeg.**
 
@@ -8,7 +8,7 @@ frames are stitched back into an MP4 with the original frame rate preserved, and
 audio passthrough for MP4 inputs.
 
 ```
-emojiart input.mp4 output.mp4
+emosaic input.mp4 output.mp4
 ```
 
 ```
@@ -54,27 +54,28 @@ emojiart input.mp4 output.mp4
 | Linux | Noto Color Emoji | `sudo apt install fonts-noto-color-emoji` |
 | Linux | Twemoji | Download from [twitter/twemoji](https://github.com/twitter/twemoji) |
 
-> Without a color emoji font, EmojiArt falls back to Pillow's built-in bitmap font,
+> Without a color emoji font, Emosaic falls back to Pillow's built-in bitmap font,
 > which renders ASCII approximations. The output still works, but won't look as good.
 
 ---
 
 ## Installation
 
-cd emojiart
-pip install -e .
+```bash
+pip install emosaic
 ```
 
 ### With pipx (isolated environment)
 
 ```bash
-pipx install .
+pipx install emosaic
 ```
 
 ### Verify
 
 ```bash
-emojiart --help
+emosaic --help
+emosaic --help
 ```
 
 ---
@@ -85,49 +86,49 @@ emojiart --help
 
 ```bash
 # Output defaults to emojioutput.mp4
-emojiart input.mp4
+emosaic input.mp4
 
 # Explicit output name
-emojiart input.mp4 output.mp4
+emosaic input.mp4 output.mp4
 
 # GIF input
-emojiart animation.gif emoji_animation.mp4
+emosaic animation.gif emoji_animation.mp4
 ```
 
 ### Quality modes
 
 ```bash
 # Fast mode: 16-column grid, minimal palette — good for quick previews
-emojiart input.mp4 out.mp4 --mode fast
+emosaic input.mp4 out.mp4 --mode fast
 
 # Standard mode: 32-column grid, 26-emoji palette (default)
-emojiart input.mp4 out.mp4 --mode standard
+emosaic input.mp4 out.mp4 --mode standard
 
 # High quality: 48+ column grid, 47-emoji palette
-emojiart input.mp4 out.mp4 --mode hq
+emosaic input.mp4 out.mp4 --mode hq
 ```
 
 ### Grid resolution
 
 ```bash
 # 16 columns = chunky / pixel-art look
-emojiart input.mp4 out.mp4 --resolution 16
+emosaic input.mp4 out.mp4 --resolution 16
 
 # 64 columns = fine mosaic, slower to render
-emojiart input.mp4 out.mp4 --resolution 64
+emosaic input.mp4 out.mp4 --resolution 64
 
 # Custom cell pixel size (overrides auto-sizing)
-emojiart input.mp4 out.mp4 --resolution 32 --cell-size 24
+emosaic input.mp4 out.mp4 --resolution 32 --cell-size 24
 ```
 
 ### Speed control
 
 ```bash
 # Half speed (slow motion)
-emojiart input.mp4 out.mp4 --speed 0.5
+emosaic input.mp4 out.mp4 --speed 0.5
 
 # Double speed (timelapse)
-emojiart input.mp4 out.mp4 --speed 2.0
+emosaic input.mp4 out.mp4 --speed 2.0
 ```
 
 Audio is adjusted proportionally via `atempo` when speed ≠ 1.0. For speed outside
@@ -137,20 +138,20 @@ the `[0.5, 2.0]` range, chain multiple `atempo` filters manually.
 
 ```bash
 # Strip audio entirely
-emojiart input.mp4 out.mp4 --no-audio
+emosaic input.mp4 out.mp4 --no-audio
 
 # Audio is preserved by default when input has audio
-emojiart input_with_audio.mp4 out.mp4
+emosaic input_with_audio.mp4 out.mp4
 ```
 
 ### Preview (single frame)
 
 ```bash
 # Saves frame_001.png instead of a full video — fast feedback loop
-emojiart input.mp4 frame_001 --preview
+emosaic input.mp4 frame_001 --preview
 
 # Preview with HQ settings
-emojiart input.mp4 preview --preview --mode hq --resolution 48
+emosaic input.mp4 preview --preview --mode hq --resolution 48
 ```
 
 The output path suffix is replaced with `.png` automatically.
@@ -158,7 +159,7 @@ The output path suffix is replaced with `.png` automatically.
 ### Custom emoji palette
 
 ```bash
-emojiart input.mp4 out.mp4 --palette examples/nature_palette.json
+emosaic input.mp4 out.mp4 --palette examples/nature_palette.json
 ```
 
 Custom palette JSON format:
@@ -177,28 +178,28 @@ Custom palette JSON format:
 
 ```bash
 # Adds 😀 😐 😡 😢 🥰 to the palette (mapped to skin-tone/yellow zones)
-emojiart input.mp4 out.mp4 --faces
+emosaic input.mp4 out.mp4 --faces
 ```
 
 ### Video quality
 
 ```bash
 # CRF 0 = lossless, 51 = worst quality, 18 = default (visually near-lossless)
-emojiart input.mp4 out.mp4 --crf 23
+emosaic input.mp4 out.mp4 --crf 23
 ```
 
 ### Debugging
 
 ```bash
 # Keep the raw and processed frame directories in /tmp/emojiart_*/
-emojiart input.mp4 out.mp4 --keep-temp
+emosaic input.mp4 out.mp4 --keep-temp
 ```
 
 ---
 
 ## FFmpeg Commands Explained
 
-EmojiArt prints every FFmpeg command it runs. Here's what they mean:
+Emosaic prints every FFmpeg command it runs. Here's what they mean:
 
 ### Frame extraction
 
@@ -360,5 +361,3 @@ with grid size (O(cols × rows) per frame).
 ## License
 
 MIT — see `LICENSE`.
-
-if the "emojiart" command doesnt work try python -m emojiart input.mp4
